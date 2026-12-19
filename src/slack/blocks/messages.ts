@@ -165,7 +165,9 @@ export const facilitatorBlock: SectionBlock = {
 
 export function linksBlock({
   links
-}: Pick<BlockParams, 'links'>): ActionsBlock | null {
+}: {
+  links: Link[] | null
+}): ActionsBlock | null {
   if (links == null) return null
   return {
     type: 'actions',

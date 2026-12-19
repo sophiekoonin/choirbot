@@ -19,6 +19,7 @@ import {
   setSheetIdView
 } from '../appHome/views'
 import { rerollFacilitator } from '../../facilitatorRoulette'
+import { Link } from '../blocks/messages'
 
 export async function postToResponseUrl(
   responseUrl: string,
@@ -50,13 +51,15 @@ export async function postManually({
     channel_id: channel,
     attendance_blocks: blocks,
     intro_text: introText,
-    rehearsal_day: rehearsalDay
+    rehearsal_day: rehearsalDay,
+    links
   } = await db.getValues('teams', teamId, [
     'access_token',
     'channel_id',
     'attendance_blocks',
     'intro_text',
-    'rehearsal_day'
+    'rehearsal_day',
+    'links'
   ])
   let date = new Date()
 
@@ -68,7 +71,8 @@ export async function postManually({
         teamId,
         blocks: blocks as string[],
         introText: introText as string,
-        date
+        date,
+        links: links as Link[]
       })
     case 'rehearsal':
       const { dateString, dayOfWeek, isBankHoliday } =
@@ -80,7 +84,8 @@ export async function postManually({
         teamId,
         dayOfWeek,
         date: dateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: links as Link[]
       })
     default:
       return

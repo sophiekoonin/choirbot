@@ -70,7 +70,8 @@ export const postAttendanceMessage = async ({
   teamId,
   date,
   blocks,
-  introText
+  introText,
+  links
 }: PostAttendanceMessageArgs) => {
   const dateISO = format(date, 'yyyy-MM-dd')
   const dateString = format(date, 'dd/MM/yyyy')
@@ -87,7 +88,6 @@ export const postAttendanceMessage = async ({
     })
     return
   }
-  const links = (await getValue('teams', teamId, 'links')) as Link[]
   const messageBlocks = getAttendancePostBlocks({
     songs,
     blocks,

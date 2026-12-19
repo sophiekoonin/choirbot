@@ -1,7 +1,7 @@
 import * as google from '../google/google'
 import { SlackClient } from '../slack/client'
 import { getValue, getValues } from '../db/helpers'
-import { notesBlock, headerBlock } from '../slack/blocks/messages'
+import { notesBlock, headerBlock, Link } from '../slack/blocks/messages'
 import { getRehearsalDateFromToday, getRehearsalMusicBlocks } from './helpers'
 import { Block } from '@slack/web-api'
 
@@ -12,7 +12,8 @@ export async function postRehearsalReminder({
   dayOfWeek,
   date,
   isBankHoliday,
-  existingPostTimestamp
+  existingPostTimestamp,
+  links
 }: {
   channel: string
   teamId: string
@@ -21,6 +22,7 @@ export async function postRehearsalReminder({
   date: string
   isBankHoliday: boolean
   existingPostTimestamp?: string
+  links: Link[]
 }): Promise<void> {
   try {
     let text = `:wave: Here's the plan for ${dayOfWeek}'s rehearsal!`

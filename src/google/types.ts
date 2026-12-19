@@ -1,5 +1,5 @@
 import { google } from 'googleapis'
-export interface SongData {
+export interface SpreadsheetData {
   mainSong: string
   mainSongLink: string
   runThrough: string

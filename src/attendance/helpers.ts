@@ -1,6 +1,6 @@
 import { ActionsBlock, SectionBlock } from '@slack/web-api'
 import { db } from '../db'
-import { SongData } from '../google/types'
+import { SpreadsheetData } from '../google/types'
 import { MessageReactionsResult, TeamId } from '../slack/types'
 import {
   AttendanceBlocks,
@@ -29,8 +29,8 @@ export function getAttendancePostBlocks({
   links,
   introText
 }: {
-  songs: SongData
-  links: Link[]
+  songs: SpreadsheetData
+  links: Link[] | null
   blocks: string[]
   introText: string
 }): Array<SectionBlock | ActionsBlock> {

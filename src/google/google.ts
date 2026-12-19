@@ -2,7 +2,7 @@ import { google, sheets_v4 } from 'googleapis'
 import { Request, Response } from 'express'
 
 import * as dbHelpers from '../db/helpers'
-import { SongData, GoogleAuth } from './types'
+import { SpreadsheetData, GoogleAuth } from './types'
 import { TeamId } from '../slack/types'
 import { format } from 'date-fns'
 
@@ -45,7 +45,7 @@ export async function getSongDetailsFromSheet(
   auth: GoogleAuth,
   sheetId: string,
   rowNumber: number
-): Promise<SongData> {
+): Promise<SpreadsheetData> {
   try {
     const response = await sheets.spreadsheets.values.batchGet({
       auth,
@@ -84,7 +84,7 @@ export async function getSongDetailsFromSheet(
 export async function getNextSongs(
   dateString: string,
   teamId: TeamId
-): Promise<SongData | null> {
+): Promise<SpreadsheetData | null> {
   const auth = await google.auth.getClient({
     scopes: ['https://www.googleapis.com/auth/spreadsheets'],
     keyFile: process.env.GOOGLE_APPLICATION_CREDENTIALS

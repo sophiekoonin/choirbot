@@ -5,6 +5,7 @@ import {
   PlainTextElement
 } from '@slack/web-api'
 import { IncomingHttpHeaders } from 'http'
+import { Link } from './blocks/messages'
 
 export interface SlackAPIArgs {
   channel: string
@@ -20,6 +21,7 @@ export interface PostAttendanceMessageArgs extends SlackAPIArgs {
   date: Date
   introText: string
   blocks: string[]
+  links: Link[] | null
 }
 
 export interface ChatPostMessageResult extends WebAPICallResult {

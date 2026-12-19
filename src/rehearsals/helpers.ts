@@ -1,17 +1,26 @@
-import { SectionBlock } from '@slack/web-api'
+import { ActionsBlock, SectionBlock } from '@slack/web-api'
 import {
+  Link,
+  linksBlock,
   mainSongBlock,
   notesBlock,
   runThroughBlock
 } from '../slack/blocks/messages'
-import { SongData } from '../google/types'
+import { SpreadsheetData } from '../google/types'
 import { format, nextDay, Day } from 'date-fns'
 import { isBankHoliday } from '../utils'
 
 export function getRehearsalMusicBlocks(
-  { mainSong, mainSongLink, runThrough, runThroughLink, notes }: SongData,
-  dayOfWeek: string
-): SectionBlock[] {
+  {
+    mainSong,
+    mainSongLink,
+    runThrough,
+    runThroughLink,
+    notes
+  }: SpreadsheetData,
+  dayOfWeek: string,
+  links: Link[] | null
+): (SectionBlock | ActionsBlock)[] {
   return [
     {
       type: 'section',
@@ -29,7 +38,8 @@ export function getRehearsalMusicBlocks(
         type: 'mrkdwn',
         text: ':musical_note: Please give the recordings a listen before rehearsal.'
       }
-    } as SectionBlock
+    } as SectionBlock,
+    linksBlock({ links })
   ].filter((block) => block != null)
 }
 
