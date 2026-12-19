@@ -1,7 +1,6 @@
 import { Request, Response } from 'express'
 
 import { InboundInteraction } from '../types'
-import { getConfigSubmissionValues } from './helpers'
 import { Actions, Interactions } from '../constants'
 import { getValue, getValues, updateDbValue } from '../../db'
 import {
@@ -17,18 +16,20 @@ import {
 import { updateAttendanceMessage } from '../../attendance'
 import { updateRehearsalMessage } from '../../rehearsals'
 import { showAppHome } from '../appHome'
+import { handleViewSubmission } from './view_submission'
 
 export async function handleInteractions(
   req: Request,
   res: Response
 ): Promise<void> {
+  res.status(200).send()
+
   const payload: InboundInteraction = JSON.parse(req.body.payload)
   if (process.env.DEBUG) {
     console.log('Received interaction', JSON.stringify(payload, null, 3))
   }
   const { actions, team, trigger_id, view, type, user, message, channel } =
     payload
-  res.sendStatus(200)
   let channelId = channel?.id
   const { root } = message || {}
   const { access_token, channel_id } = await getValues('teams', team.id, [
@@ -36,8 +37,7 @@ export async function handleInteractions(
     'channel_id'
   ])
   if (view != null && type === Interactions.VIEW_SUBMISSION) {
-    const valuesToUpdate = getConfigSubmissionValues(view.state.values)
-    await updateDbValue('teams', team.id, valuesToUpdate)
+    await handleViewSubmission(team.id, view)
   }
 
   const token = access_token as string
@@ -92,9 +92,15 @@ export async function handleInteractions(
         case Actions.SET_CHANNEL:
           await setChannel(action, token, team.id)
           break
-        case Actions.SHOW_SHEET_MODAL:
-          showGoogleSheetModal(token, team.id, trigger_id)
+        case Actions.SHOW_SHEET_MODAL: {
+          const google_sheet_id = (await getValue(
+            'teams',
+            team.id,
+            'google_sheet_id'
+          )) as string
+          showGoogleSheetModal(token, team.id, trigger_id, google_sheet_id)
           break
+        }
         case Actions.SET_ATTENDANCE_BLOCKS:
           await showSetAttendanceBlocksDialog(token, team.id, trigger_id)
           break

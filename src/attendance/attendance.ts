@@ -87,11 +87,7 @@ export const postAttendanceMessage = async ({
     })
     return
   }
-  const links = (await getValue(
-    'teams',
-    teamId,
-    'links_block_values'
-  )) as Link[]
+  const links = (await getValue('teams', teamId, 'links')) as Link[]
   const messageBlocks = getAttendancePostBlocks({
     songs,
     blocks,

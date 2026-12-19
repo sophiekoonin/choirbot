@@ -145,9 +145,10 @@ export async function showIgnoredUsersDialog(
 export async function showGoogleSheetModal(
   token: string,
   teamId: string,
-  trigger_id: string
+  trigger_id: string,
+  sheetId: string
 ) {
-  openModalView(setSheetIdView, token, teamId, trigger_id)
+  openModalView(setSheetIdView(sheetId), token, teamId, trigger_id)
 }
 
 export async function handleFacilitatorDeclined(

@@ -23,6 +23,9 @@ export const Actions = {
 export const Interactions = {
   VIEW_SUBMISSION: 'view_submission'
 }
+export const CallbackIds = {
+  LINK_SUBMISSION: 'link_submission'
+}
 export const ActionTypes = {
   STATIC_SELECT: 'static_select',
   BUTTON: 'button'

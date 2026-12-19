@@ -1,4 +1,4 @@
-import { Actions } from '../constants'
+import { Actions, CallbackIds } from '../constants'
 import { getValues, getDbDoc, getValue } from '../../db/helpers'
 import { TeamId, UserId } from '../types'
 import { AttendanceBlockSelectors } from '../blocks/config'
@@ -78,7 +78,7 @@ export async function setIgnoredUsersView(teamId: TeamId): Promise<ModalView> {
   }
 }
 
-export const setSheetIdView: ModalView = {
+export const setSheetIdView = (existingSheetId: string): ModalView => ({
   type: 'modal',
   title: {
     type: 'plain_text',
@@ -89,7 +89,7 @@ export const setSheetIdView: ModalView = {
       type: 'section',
       text: {
         type: 'mrkdwn',
-        text: 'SHEbot needs the ID of your schedule spreadsheet in order to post what songs are coming up. You can find it by getting the URL of your sheet and copying the string of letters and numbers that comes *after /d/* at the end of the URL.'
+        text: 'Choirbot needs the ID of your schedule spreadsheet in order to post what songs are coming up. You can find it by getting the URL of your sheet and copying the string of letters and numbers that comes *after /d/* at the end of the URL.'
       }
     },
     {
@@ -118,9 +118,10 @@ export const setSheetIdView: ModalView = {
         action_id: Actions.GOOGLE_SHEET_ID,
         placeholder: {
           type: 'plain_text',
-          text: 'Paste in here'
+          text: 'e.g. 1q6Z5RE4ajhnzIg...'
         },
-        multiline: false
+        multiline: false,
+        initial_value: existingSheetId
       },
       optional: false
     }
@@ -129,7 +130,7 @@ export const setSheetIdView: ModalView = {
     type: 'plain_text',
     text: 'Save'
   }
-}
+})
 
 export async function reportView(
   teamId: TeamId,
@@ -269,15 +270,16 @@ export async function configureLinks(teamId: TeamId): Promise<ModalView> {
       block_id: Blocks.LINK_LABEL + `_${n}`,
       label: {
         type: 'plain_text',
-        text: 'URL'
+        text: `Link ${n} label`
       },
       element: {
         type: 'plain_text_input',
         action_id: Blocks.LINK_LABEL + `_${n}`,
         placeholder: {
           type: 'plain_text',
-          text: 'https://...'
+          text: `e.g. :notion: Notion`
         },
+        max_length: 75,
         initial_value: links[n - 1]?.label
       },
       optional: n > 1
@@ -287,14 +289,14 @@ export async function configureLinks(teamId: TeamId): Promise<ModalView> {
       block_id: Blocks.LINK_URL + `_${n}`,
       label: {
         type: 'plain_text',
-        text: 'Label'
+        text: `Link ${n} URL`
       },
       element: {
         type: 'plain_text_input',
         action_id: Blocks.LINK_URL + `_${n}`,
         placeholder: {
           type: 'plain_text',
-          text: ':notion: Notion'
+          text: `https://...`
         },
         initial_value: links[n - 1]?.url
       },
@@ -321,6 +323,7 @@ export async function configureLinks(teamId: TeamId): Promise<ModalView> {
   blocks.push(...inputBlocks.flat())
   return {
     type: 'modal',
+    callback_id: CallbackIds.LINK_SUBMISSION,
     title: {
       type: 'plain_text',
       text: 'Configure links'

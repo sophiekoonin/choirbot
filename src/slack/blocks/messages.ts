@@ -165,7 +165,8 @@ export const facilitatorBlock: SectionBlock = {
 
 export function linksBlock({
   links
-}: Pick<BlockParams, 'links'>): ActionsBlock {
+}: Pick<BlockParams, 'links'>): ActionsBlock | null {
+  if (links == null) return null
   return {
     type: 'actions',
     block_id: AttendancePostSections.LINKS,
