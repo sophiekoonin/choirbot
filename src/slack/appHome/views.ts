@@ -1,11 +1,22 @@
 import { Actions } from '../constants'
-import { getValues, getDbDoc } from '../../db/helpers'
+import { getValues, getDbDoc, getValue } from '../../db/helpers'
 import { TeamId, UserId } from '../types'
 import { AttendanceBlockSelectors } from '../blocks/config'
-import { Option, ModalView, PlainTextOption } from '@slack/web-api'
+import {
+  Option,
+  ModalView,
+  PlainTextOption,
+  ActionsBlock,
+  Block,
+  SectionBlock,
+  DividerBlock,
+  InputBlock,
+  Button
+} from '@slack/web-api'
 import { getReportBlocks } from '../reports/reports'
 import { getAttendancePostBlocks } from '../../attendance/helpers'
 import { Blocks } from '../blocks/constants'
+import { Link } from '../blocks/messages'
 
 const exampleSongData = {
   mainSong: 'Example Song',
@@ -138,8 +149,15 @@ export async function reportView(
 export async function chooseAttendancePostBlocks(
   teamId: TeamId
 ): Promise<ModalView> {
-  const { attendance_blocks: currentBlocks, intro_text: introText } =
-    await getValues('teams', teamId, ['attendance_blocks', 'intro_text'])
+  const {
+    attendance_blocks: currentBlocks,
+    intro_text: introText,
+    links
+  } = await getValues('teams', teamId, [
+    'attendance_blocks',
+    'intro_text',
+    'links'
+  ])
   const initialOptions = (currentBlocks as string[])
     .map((block: string) =>
       AttendanceBlockSelectors.find((b) => b.value === block)
@@ -174,7 +192,8 @@ export async function chooseAttendancePostBlocks(
       ...getAttendancePostBlocks({
         songs: exampleSongData,
         blocks: currentBlocks as string[],
-        introText: introText as string
+        introText: introText as string,
+        links: links as Link[]
       }),
       {
         type: 'divider'
@@ -216,6 +235,97 @@ export async function chooseAttendancePostBlocks(
         }
       }
     ],
+    submit: {
+      type: 'plain_text',
+      text: 'Save'
+    }
+  }
+}
+
+export async function configureLinks(teamId: TeamId): Promise<ModalView> {
+  const links = ((await getValue('teams', teamId, 'links')) as Link[]) || []
+  const previewExisting: ActionsBlock | null =
+    links.length > 0
+      ? {
+          type: 'actions',
+          block_id: 'preview_existing',
+          elements: links.map(
+            (l, i) =>
+              ({
+                type: 'button',
+                url: l.url,
+                text: {
+                  type: 'plain_text',
+                  text: l.label,
+                  emoji: true
+                }
+              }) as Button
+          )
+        }
+      : null
+  const inputBlocks: InputBlock[][] = [1, 2, 3].map((n) => [
+    {
+      type: 'input',
+      block_id: Blocks.LINK_LABEL + `_${n}`,
+      label: {
+        type: 'plain_text',
+        text: 'URL'
+      },
+      element: {
+        type: 'plain_text_input',
+        action_id: Blocks.LINK_LABEL + `_${n}`,
+        placeholder: {
+          type: 'plain_text',
+          text: 'https://...'
+        },
+        initial_value: links[n - 1]?.label
+      },
+      optional: n > 1
+    },
+    {
+      type: 'input',
+      block_id: Blocks.LINK_URL + `_${n}`,
+      label: {
+        type: 'plain_text',
+        text: 'Label'
+      },
+      element: {
+        type: 'plain_text_input',
+        action_id: Blocks.LINK_URL + `_${n}`,
+        placeholder: {
+          type: 'plain_text',
+          text: ':notion: Notion'
+        },
+        initial_value: links[n - 1]?.url
+      },
+      optional: n > 1
+    }
+  ])
+
+  const blocks: (SectionBlock | ActionsBlock | DividerBlock | InputBlock)[] = [
+    {
+      type: 'section',
+      text: {
+        type: 'mrkdwn',
+        verbatim: true,
+        text: 'You can add up to 3 link buttons at the bottom of your rehearsal/attendance posts. The labels can have emoji but you have to write them out like `:wave:`'
+      }
+    }
+  ]
+  if (previewExisting) blocks.push(previewExisting)
+
+  blocks.push({
+    type: 'divider'
+  })
+
+  blocks.push(...inputBlocks.flat())
+  return {
+    type: 'modal',
+    title: {
+      type: 'plain_text',
+      text: 'Configure links'
+    },
+    blocks,
     submit: {
       type: 'plain_text',
       text: 'Save'

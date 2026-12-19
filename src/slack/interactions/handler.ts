@@ -10,6 +10,7 @@ import {
   setChannel,
   showGoogleSheetModal,
   showIgnoredUsersDialog,
+  showLinkDialog,
   showReportDialog,
   showSetAttendanceBlocksDialog
 } from './interactions'
@@ -96,6 +97,9 @@ export async function handleInteractions(
           break
         case Actions.SET_ATTENDANCE_BLOCKS:
           await showSetAttendanceBlocksDialog(token, team.id, trigger_id)
+          break
+        case Actions.CONFIGURE_LINKS:
+          await showLinkDialog(token, team.id, trigger_id)
           break
         case Actions.VIEW_REPORT:
           await showReportDialog(token, team.id, trigger_id)

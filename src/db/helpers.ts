@@ -55,7 +55,14 @@ export const getValues = async (
   collection: string,
   docName: string,
   keys: string[]
-): Promise<{ [key: string]: string | number | string[] | boolean }> => {
+): Promise<{
+  [key: string]:
+    | string
+    | number
+    | string[]
+    | boolean
+    | Array<Record<string, string>>
+}> => {
   const doc = await getDbDoc(collection, docName)
   if (!doc.exists) {
     throw new Error(`Doc not found for ${docName}`)

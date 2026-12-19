@@ -4,7 +4,6 @@ import { AttendancePostSections, Emoji } from '../constants'
 export type Link = {
   url: string
   label: string
-  emoji: string
 }
 
 export type BlockParams = {
@@ -87,7 +86,7 @@ export const genericWarmupBlock: SectionBlock = {
 export function mainSongBlock({
   mainSong,
   mainSongLink
-}: BlockParams): SectionBlock {
+}: Pick<BlockParams, 'mainSong' | 'mainSongLink'>): SectionBlock {
   return {
     type: 'section',
     block_id: AttendancePostSections.MAIN_SONG,
@@ -101,7 +100,7 @@ export function mainSongBlock({
 export function runThroughBlock({
   runThrough,
   runThroughLink
-}: BlockParams): SectionBlock | null {
+}: Pick<BlockParams, 'runThrough' | 'runThroughLink'>): SectionBlock | null {
   if (runThrough == null || runThrough === '') return null
   return {
     type: 'section',
@@ -131,7 +130,10 @@ export function notesBlock({
 export function customColumnBlock({
   customColumnValue,
   customColumnHeader
-}: BlockParams): SectionBlock | null {
+}: Pick<
+  BlockParams,
+  'customColumnValue' | 'customColumnHeader'
+>): SectionBlock | null {
   if (customColumnValue == null || customColumnValue === '') return null
   return {
     type: 'section',
@@ -161,7 +163,9 @@ export const facilitatorBlock: SectionBlock = {
   }
 }
 
-export function linksBlock({ links }: BlockParams): ActionsBlock {
+export function linksBlock({
+  links
+}: Pick<BlockParams, 'links'>): ActionsBlock {
   return {
     type: 'actions',
     block_id: AttendancePostSections.LINKS,
@@ -171,7 +175,7 @@ export function linksBlock({ links }: BlockParams): ActionsBlock {
           type: 'button',
           text: {
             type: 'plain_text',
-            text: `:${l.emoji}: ${l.label}`,
+            text: l.label,
             emoji: true
           },
           url: l.url,

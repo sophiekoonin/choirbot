@@ -1,8 +1,9 @@
 import { UserId, TeamId } from '../types'
 import { SlackClient } from '../client'
-import { getValue, getValues } from '../../db/helpers'
+import { getDocData, getValue, getValues } from '../../db/helpers'
 import { View } from '@slack/types'
 import { Actions, AttendancePostSections, DaysOfWeek } from '../constants'
+import { Team } from '../../db/types'
 
 export async function showAppHome({
   user,
@@ -19,23 +20,18 @@ export async function showAppHome({
   })
 }
 
-async function updateView(team: TeamId): Promise<View> {
+async function updateView(teamId: TeamId): Promise<View> {
+  const team = await getDocData<Team>('teams', teamId)
+
   const {
     active,
     rehearsal_day: rehearsalDay,
     rehearsal_reminders: remindersEnabled,
     facilitator_roulette = false,
-    channel,
+    channel_id: channel,
     google_sheet_id: sheetId,
     attendance_blocks: attendanceBlocks
-  } = await getValues('teams', team, [
-    'active',
-    'rehearsal_day',
-    'rehearsal_reminders',
-    'facilitator_roulette',
-    'channel',
-    'google_sheet_id'
-  ])
+  } = team
   const facilitatorRouletteEnabled = facilitator_roulette as boolean
   const blocks = [
     {
@@ -297,11 +293,11 @@ async function updateView(team: TeamId): Promise<View> {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: '*Configure what your attendance posts will look like*'
+            text: '*Configure the links in your attendance/rehearsal posts*'
           },
           accessory: {
             type: 'button',
-            action_id: Actions.SET_ATTENDANCE_BLOCKS,
+            action_id: Actions.CONFIGURE_LINKS,
             text: {
               type: 'plain_text',
               text: 'Click to configure',

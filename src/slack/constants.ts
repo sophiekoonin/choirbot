@@ -16,7 +16,8 @@ export const Actions = {
   SET_CHANNEL: 'set_channel',
   DISABLE_CHOIRBOT: 'disable_choirbot',
   ENABLE_CHOIRBOT: 'enable_choirbot',
-  DECLINE_FACILITATOR: 'decline_facilitator'
+  DECLINE_FACILITATOR: 'decline_facilitator',
+  CONFIGURE_LINKS: 'configure_links'
 }
 
 export const Interactions = {

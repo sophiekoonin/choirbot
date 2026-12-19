@@ -1,6 +1,8 @@
 export const Blocks = {
   INTRO_TEXT: 'intro_text',
-  ATTENDANCE_BLOCKS: 'attendance_blocks'
+  ATTENDANCE_BLOCKS: 'attendance_blocks',
+  LINK_URL: 'link_url',
+  LINK_LABEL: 'link_label'
 }
 
 export const BlockTypes = {

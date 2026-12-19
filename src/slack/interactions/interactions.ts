@@ -13,6 +13,7 @@ import { SlackClient } from '../client'
 import { joinChannel, openModalView } from '../utils'
 import {
   chooseAttendancePostBlocks,
+  configureLinks,
   reportView,
   setIgnoredUsersView,
   setSheetIdView
@@ -111,6 +112,15 @@ export async function showSetAttendanceBlocksDialog(
   trigger_id: string
 ) {
   const view = await chooseAttendancePostBlocks(teamId)
+  openModalView(view, token, teamId, trigger_id)
+}
+
+export async function showLinkDialog(
+  token: string,
+  teamId: string,
+  trigger_id: string
+) {
+  const view = await configureLinks(teamId)
   openModalView(view, token, teamId, trigger_id)
 }
 
