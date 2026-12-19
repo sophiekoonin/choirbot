@@ -71,9 +71,11 @@ export async function postRehearsalReminder({
           (block): block is NonNullable<typeof block> => block != null
         ) as Block[]
       } else {
-        blocks = getRehearsalMusicBlocks(nextWeekSongs, dayOfWeek).filter(
-          (block) => block != null
-        )
+        blocks = getRehearsalMusicBlocks(
+          nextWeekSongs,
+          dayOfWeek,
+          links
+        ).filter((block) => block != null)
       }
     }
     if (existingPostTimestamp != null && destination === channel) {
@@ -108,11 +110,13 @@ export const updateRehearsalMessage = async ({
   const {
     channel_id: channel,
     rehearsal_day,
-    user_id
+    user_id,
+    links
   } = await getValues('teams', teamId, [
     'channel_id',
     'rehearsal_day',
-    'user_id'
+    'user_id',
+    'links'
   ])
 
   const { dayOfWeek, dateString, isBankHoliday } =
@@ -147,7 +151,8 @@ export const updateRehearsalMessage = async ({
       dayOfWeek,
       date: dateString,
       isBankHoliday,
-      existingPostTimestamp: timestamp
+      existingPostTimestamp: timestamp,
+      links: links as Link[]
     })
   } catch (error) {
     console.error(error)

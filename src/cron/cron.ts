@@ -7,6 +7,8 @@ import { SlackClient } from '../slack/client'
 import { getQueryResults } from '../db/helpers'
 import { db } from '../db/db'
 import { getActiveTeamsWithRehearsalOnDate } from './helpers'
+import { Team } from '../db/types'
+import { Link } from '../slack/blocks/messages'
 
 export const checkForJobsToday = async (req: Request, res: Response) => {
   // Prevent illegitimate cron requests
@@ -58,8 +60,9 @@ async function checkForAttendancePostJobs(date: Date, dryRun?: boolean) {
       channel_id: channel,
       user_id,
       attendance_blocks: blocks,
-      intro_text: introText
-    } = team
+      intro_text: introText,
+      links
+    } = team as unknown as Team & { id: string }
 
     if (dryRun) {
       return
@@ -75,12 +78,13 @@ async function checkForAttendancePostJobs(date: Date, dryRun?: boolean) {
     }
 
     return await postAttendanceMessage({
-      token: token as string,
-      channel: channel as string,
+      token,
+      channel,
       date,
       teamId: id,
-      introText: introText as string,
-      blocks: blocks as string[]
+      introText,
+      blocks,
+      links
     })
   })
 }
@@ -94,13 +98,13 @@ async function checkForRehearsalReminderJobs(date: Date, dryRun?: boolean) {
 
   const dayOfWeek = format(rehearsalDay, 'eeee')
 
-  const teams = await getActiveTeamsWithRehearsalOnDate(
+  const teams = (await getActiveTeamsWithRehearsalOnDate(
     rehearsalDay,
     'rehearsal_reminders'
-  )
+  )) as unknown as (Team & { id: string })[]
 
   teams.forEach(async (team) => {
-    const { id, access_token: token, channel_id: channel } = team
+    const { id, access_token: token, channel_id: channel, links } = team
     if (channel === '' || channel == null || dryRun) return
     return await postRehearsalReminder({
       token: token as string,
@@ -108,7 +112,8 @@ async function checkForRehearsalReminderJobs(date: Date, dryRun?: boolean) {
       dayOfWeek,
       channel: channel as string,
       date: dateString,
-      isBankHoliday
+      isBankHoliday,
+      links
     })
   })
 
