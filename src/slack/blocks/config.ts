@@ -13,14 +13,6 @@ export const AttendanceBlockSelectors: PlainTextOption[] = [
   {
     text: {
       type: 'plain_text',
-      emoji: true,
-      text: 'Volunteer to open up/lock up'
-    },
-    value: AttendancePostSections.LOCKING_UP
-  },
-  {
-    text: {
-      type: 'plain_text',
       text: 'Notes'
     },
     value: AttendancePostSections.NOTES
@@ -81,9 +73,8 @@ export const AttendanceBlockSelectors: PlainTextOption[] = [
   {
     text: {
       type: 'plain_text',
-      text: 'Register with 👍 - covid rehearsals',
-      emoji: true
+      text: 'Links'
     },
-    value: 'thumbs-covid'
+    value: AttendancePostSections.LINKS
   }
 ]

@@ -1,8 +1,12 @@
-import { SectionBlock } from '@slack/web-api'
+import { ActionsBlock, SectionBlock } from '@slack/web-api'
 import { db } from '../db'
 import { SongData } from '../google/types'
 import { MessageReactionsResult, TeamId } from '../slack/types'
-import { AttendanceBlocks, introductionBlock } from '../slack/blocks/messages'
+import {
+  AttendanceBlocks,
+  introductionBlock,
+  Link
+} from '../slack/blocks/messages'
 import { SlackClient } from '../slack/client'
 
 export async function getAttendancePosts(team_id: TeamId, limit?: number) {
@@ -22,18 +26,24 @@ export async function getAttendancePosts(team_id: TeamId, limit?: number) {
 export function getAttendancePostBlocks({
   songs,
   blocks,
+  links,
   introText
 }: {
   songs: SongData
+  links: Link[]
   blocks: string[]
   introText: string
-}): Array<SectionBlock> {
+}): Array<SectionBlock | ActionsBlock> {
+  const params = {
+    ...songs,
+    links
+  }
   return [
     introductionBlock(introText),
     ...blocks
       .map((blockName) => {
         const block = AttendanceBlocks[blockName]
-        return typeof block === 'function' ? block(songs) : block
+        return typeof block === 'function' ? block(params) : block
       })
       .filter((block) => block != null)
   ]

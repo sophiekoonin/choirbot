@@ -30,9 +30,12 @@ export async function getQueryResults(query: FirebaseFirestore.Query) {
   return results
 }
 
-export async function getDocData(collection: string, docName: string) {
+export async function getDocData<T extends Record<string, any>>(
+  collection: string,
+  docName: string
+): Promise<T> {
   const doc = await getDbDoc(collection, docName)
-  return doc.data()
+  return doc.data() as T
 }
 
 export async function getValue(

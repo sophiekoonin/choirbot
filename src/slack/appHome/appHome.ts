@@ -2,7 +2,7 @@ import { UserId, TeamId } from '../types'
 import { SlackClient } from '../client'
 import { getValue, getValues } from '../../db/helpers'
 import { View } from '@slack/types'
-import { Actions, DaysOfWeek } from '../constants'
+import { Actions, AttendancePostSections, DaysOfWeek } from '../constants'
 
 export async function showAppHome({
   user,
@@ -26,7 +26,8 @@ async function updateView(team: TeamId): Promise<View> {
     rehearsal_reminders: remindersEnabled,
     facilitator_roulette = false,
     channel,
-    google_sheet_id: sheetId
+    google_sheet_id: sheetId,
+    attendance_blocks: attendanceBlocks
   } = await getValues('teams', team, [
     'active',
     'rehearsal_day',
@@ -291,6 +292,24 @@ async function updateView(team: TeamId): Promise<View> {
         }
       }
     },
+    (attendanceBlocks as string[]).includes(AttendancePostSections.LINKS)
+      ? {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: '*Configure what your attendance posts will look like*'
+          },
+          accessory: {
+            type: 'button',
+            action_id: Actions.SET_ATTENDANCE_BLOCKS,
+            text: {
+              type: 'plain_text',
+              text: 'Click to configure',
+              emoji: true
+            }
+          }
+        }
+      : null,
     {
       type: 'divider'
     },
@@ -459,10 +478,11 @@ async function updateView(team: TeamId): Promise<View> {
         }
       }
     }
-  ]
+  ].filter(Boolean)
 
   return {
     type: 'home',
+    // @ts-expect-error we filter out null
     blocks: blocks
   }
 }

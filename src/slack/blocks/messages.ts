@@ -1,5 +1,23 @@
-import { SectionBlock, HeaderBlock } from '@slack/types'
+import { SectionBlock, ActionsBlock, HeaderBlock, Button } from '@slack/types'
 import { AttendancePostSections, Emoji } from '../constants'
+
+export type Link = {
+  url: string
+  label: string
+  emoji: string
+}
+
+export type BlockParams = {
+  links: Link[]
+  mainSong: string
+  mainSongLink: string
+  runThrough: string
+  runThroughLink: string
+  customColumnValue: string
+  customColumnHeader: string
+  notes: string
+  showEmoji?: boolean
+}
 
 function getSongLink(songName: string, songLink: string): string {
   if (songLink == null || songLink === '') {
@@ -69,10 +87,7 @@ export const genericWarmupBlock: SectionBlock = {
 export function mainSongBlock({
   mainSong,
   mainSongLink
-}: {
-  mainSong: string
-  mainSongLink: string
-}): SectionBlock {
+}: BlockParams): SectionBlock {
   return {
     type: 'section',
     block_id: AttendancePostSections.MAIN_SONG,
@@ -86,10 +101,7 @@ export function mainSongBlock({
 export function runThroughBlock({
   runThrough,
   runThroughLink
-}: {
-  runThrough: string
-  runThroughLink: string
-}): SectionBlock | null {
+}: BlockParams): SectionBlock | null {
   if (runThrough == null || runThrough === '') return null
   return {
     type: 'section',
@@ -104,10 +116,7 @@ export function runThroughBlock({
 export function notesBlock({
   notes,
   showEmoji = true
-}: {
-  notes: string
-  showEmoji?: boolean
-}): SectionBlock | null {
+}: Pick<BlockParams, 'notes' | 'showEmoji'>): SectionBlock | null {
   if (notes == null || notes === '') return null
   return {
     type: 'section',
@@ -122,10 +131,7 @@ export function notesBlock({
 export function customColumnBlock({
   customColumnValue,
   customColumnHeader
-}: {
-  customColumnValue: string
-  customColumnHeader: string
-}): SectionBlock | null {
+}: BlockParams): SectionBlock | null {
   if (customColumnValue == null || customColumnValue === '') return null
   return {
     type: 'section',
@@ -155,12 +161,23 @@ export const facilitatorBlock: SectionBlock = {
   }
 }
 
-export const lockingUpBlock: SectionBlock = {
-  type: 'section',
-  block_id: AttendancePostSections.LOCKING_UP,
-  text: {
-    type: 'mrkdwn',
-    text: `If you'll pick up the key from the Canopy hotel today, respond with :key:.\n\nIf you're locking up & taking the key back to the hotel, respond with :lock:.`
+export function linksBlock({ links }: BlockParams): ActionsBlock {
+  return {
+    type: 'actions',
+    block_id: AttendancePostSections.LINKS,
+    elements: links.map(
+      (l, i) =>
+        ({
+          type: 'button',
+          text: {
+            type: 'plain_text',
+            text: `:${l.emoji}: ${l.label}`,
+            emoji: true
+          },
+          url: l.url,
+          action_id: 'link_' + i
+        }) as Button
+    )
   }
 }
 
@@ -171,11 +188,10 @@ export const AttendanceBlocks = {
   [AttendancePostSections.GENERAL_WARMUP]: genericWarmupBlock,
   [AttendancePostSections.CUSTOM_COLUMN]: customColumnBlock,
   [AttendancePostSections.FACILITATOR]: facilitatorBlock,
-  [AttendancePostSections.LOCKING_UP]: lockingUpBlock,
   [AttendancePostSections.MAIN_SONG]: mainSongBlock,
   [AttendancePostSections.RUN_THROUGH]: runThroughBlock,
-  [AttendancePostSections.ATTENDANCE_EMOJI]: attendanceEmojiBlock,
-  'thumbs-covid': covidAttendanceEmojiBlock
+  [AttendancePostSections.LINKS]: linksBlock,
+  [AttendancePostSections.ATTENDANCE_EMOJI]: attendanceEmojiBlock
 }
 
 export const initialIntroText = ':tada: Rehearsal day! :tada: <!channel>'

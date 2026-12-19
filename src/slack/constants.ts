@@ -48,7 +48,8 @@ export const AttendancePostSections = {
   GENERAL_WARMUP: 'general_warmup',
   MUSICAL_WARMUP: 'musical_warmup',
   FACILITATOR: 'facilitator',
-  LOCKING_UP: 'locking_up'
+  LOCKING_UP: 'locking_up',
+  LINKS: 'links'
 }
 
 export enum Emoji {

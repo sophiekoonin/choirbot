@@ -8,6 +8,8 @@ import {
   PostAttendanceMessageArgs
 } from '../slack/types'
 import { getAttendancePostBlocks, getAttendancePosts } from './helpers'
+import { Link } from '../slack/blocks/messages'
+import { Team } from '../db/types'
 
 export const updateAttendanceMessage = async ({
   token,
@@ -34,7 +36,7 @@ export const updateAttendanceMessage = async ({
   if (songs != null && songs.mainSong.toLowerCase().includes('no rehearsal')) {
     return
   }
-  const team = await getDocData('teams', teamId)
+  const team = await getDocData<Team>('teams', teamId)
   if (team == null) return
 
   if (songs == null) {
@@ -49,7 +51,8 @@ export const updateAttendanceMessage = async ({
   const messageBlocks = getAttendancePostBlocks({
     songs,
     blocks: team.attendance_blocks,
-    introText: team.intro_text
+    introText: team.intro_text,
+    links: team.links
   })
 
   await SlackClient.chat.update({
@@ -84,9 +87,15 @@ export const postAttendanceMessage = async ({
     })
     return
   }
+  const links = (await getValue(
+    'teams',
+    teamId,
+    'links_block_values'
+  )) as Link[]
   const messageBlocks = getAttendancePostBlocks({
     songs,
     blocks,
+    links,
     introText
   })
   try {
