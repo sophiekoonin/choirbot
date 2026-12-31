@@ -138,6 +138,8 @@ describe('postRehearsalReminder', () => {
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
+        unfurl_links: false,
+        unfurl_media: false,
         channel: testChannelId,
         text: 'Rehearsal is cancelled this week.',
         blocks: [
@@ -192,6 +194,8 @@ describe('postRehearsalReminder', () => {
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
         channel: testChannelId,
+        unfurl_links: false,
+        unfurl_media: false,
         text: 'Rehearsal is cancelled next week.',
         blocks: [
           {
@@ -240,12 +244,15 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Thursday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
         channel: testChannelId,
+        unfurl_links: false,
+        unfurl_media: false,
         text: "Reminder: there's no rehearsal this week!",
         blocks: [
           {
@@ -298,6 +305,8 @@ describe('postRehearsalReminder', () => {
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
+        unfurl_links: false,
+        unfurl_media: false,
         channel: testChannelId,
         text: "Reminder: there's no rehearsal next week!",
         blocks: [
@@ -351,6 +360,8 @@ describe('postRehearsalReminder', () => {
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
+        unfurl_links: false,
+        unfurl_media: false,
         channel: testChannelId,
         text: "Reminder: there's no rehearsal next week!",
         blocks: [
@@ -382,11 +393,14 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
-        isBankHoliday: true
+        isBankHoliday: true,
+        links: []
       })
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
         channel: testChannelId,
+        unfurl_links: false,
+        unfurl_media: false,
         text: "<!channel> It's a bank holiday next Monday, so no rehearsal! Have a lovely day off!"
       })
     })
@@ -420,11 +434,14 @@ describe('postRehearsalReminder', () => {
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
         isBankHoliday: false,
-        existingPostTimestamp
+        existingPostTimestamp,
+        links: []
       })
 
       expect(SlackClient.chat.update).toHaveBeenCalledWith({
         token,
+        unfurl_links: false,
+        unfurl_media: false,
         ts: existingPostTimestamp,
         channel: testChannelId,
         text: ":wave: Here's the plan for Monday's rehearsal!",
@@ -543,6 +560,8 @@ describe('Updating an existing rehearsal post', () => {
       token,
       ts: existingPostTimestamp,
       channel: testChannelId,
+      unfurl_links: false,
+      unfurl_media: false,
       text: ":wave: Here's the plan for Monday's rehearsal!",
       blocks: [
         {

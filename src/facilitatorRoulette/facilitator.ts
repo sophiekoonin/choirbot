@@ -164,6 +164,8 @@ export async function rerollFacilitator(
     token,
     ts: postTs,
     channel,
+    unfurl_links: false,
+    unfurl_media: false,
     blocks: [
       introBlock(actorId, rehearsalTimingsLink),
       {

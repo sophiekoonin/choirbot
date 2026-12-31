@@ -59,6 +59,8 @@ export const updateAttendanceMessage = async ({
     token,
     ts: timestamp,
     channel,
+    unfurl_links: false,
+    unfurl_media: false,
     text: "It's rehearsal day!",
     blocks: messageBlocks
   })

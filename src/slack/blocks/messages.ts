@@ -168,7 +168,7 @@ export function linksBlock({
 }: {
   links: Link[] | null
 }): ActionsBlock | null {
-  if (links == null) return null
+  if (links == null || links.length === 0) return null
   return {
     type: 'actions',
     block_id: AttendancePostSections.LINKS,
