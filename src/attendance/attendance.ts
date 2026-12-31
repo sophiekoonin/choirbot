@@ -100,7 +100,9 @@ export const postAttendanceMessage = async ({
       channel,
       username: 'Attendance Bot',
       text: `It's rehearsal day!`,
-      blocks: messageBlocks
+      blocks: messageBlocks,
+      unfurl_links: false,
+      unfurl_media: false
     })) as ChatPostMessageResult
 
     if (!postMsgRsp.ok) {

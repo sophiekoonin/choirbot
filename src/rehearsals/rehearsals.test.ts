@@ -36,7 +36,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: '01/01/2021',
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
@@ -53,7 +54,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
@@ -130,7 +132,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Thursday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
@@ -182,7 +185,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
@@ -288,7 +292,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
@@ -340,7 +345,8 @@ describe('postRehearsalReminder', () => {
         teamId,
         dayOfWeek: 'Monday',
         date: testRehearsalDateString,
-        isBankHoliday: false
+        isBankHoliday: false,
+        links: []
       })
 
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({

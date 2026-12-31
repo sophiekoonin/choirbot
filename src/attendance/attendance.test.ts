@@ -53,6 +53,8 @@ describe('postAttendanceMessage', () => {
     expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
       token,
       channel: testChannelId,
+      unfurl_links: false,
+      unfurl_media: false,
       text: "It's rehearsal day!",
       username: 'Attendance Bot',
       blocks: [
@@ -134,6 +136,8 @@ describe('postAttendanceMessage', () => {
       token,
       channel: testChannelId,
       text: "It's rehearsal day!",
+      unfurl_links: false,
+      unfurl_media: false,
       username: 'Attendance Bot',
       blocks: [
         {
@@ -275,6 +279,8 @@ describe('updateAttendanceMessage', () => {
     expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
       token,
       channel: testChannelId,
+      unfurl_links: false,
+      unfurl_media: false,
       text: "It's rehearsal day!",
       username: 'Attendance Bot',
       blocks: [

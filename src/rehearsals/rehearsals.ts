@@ -89,6 +89,8 @@ export async function postRehearsalReminder({
     } else {
       await SlackClient.chat.postMessage({
         token,
+        unfurl_links: false,
+        unfurl_media: false,
         text,
         channel: destination,
         blocks

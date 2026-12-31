@@ -58,7 +58,8 @@ describe('attendance helpers', () => {
         customColumnValue: ''
       },
       blocks: ['main_song', 'run_through', 'notes'],
-      introText: 'Hello world'
+      introText: 'Hello world',
+      links: []
     })
     expect(blocks).toEqual([
       {
