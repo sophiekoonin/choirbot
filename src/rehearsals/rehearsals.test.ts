@@ -43,6 +43,8 @@ describe('postRehearsalReminder', () => {
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
         channel: testUserId,
+        unfurl_links: false,
+        unfurl_media: false,
         text: "I tried to post a rehearsal reminder, but I couldn't find a row for 01/01/2021 in the schedule. Please make sure the dates are correct!"
       })
     })
@@ -61,6 +63,8 @@ describe('postRehearsalReminder', () => {
       expect(SlackClient.chat.postMessage).toHaveBeenCalledWith({
         token,
         channel: testChannelId,
+        unfurl_links: false,
+        unfurl_media: false,
         text: ":wave: Here's the plan for Monday's rehearsal!",
         blocks: [
           {
